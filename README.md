@@ -1,0 +1,204 @@
+# DEBUG LOOP
+
+**Every interruption costs you. Every rushed fix creates another problem.**
+
+A browser-based arcade-strategy game where an AI Game Master adapts the next sprint's difficulty using real gameplay telemetry.
+
+---
+
+## Project Links
+
+- **Live Demo:** https://debug-loop-psi.vercel.app
+- **Backend Health Check:** https://debug-loop-api.onrender.com/api/health
+- **GitHub Repository:** https://github.com/Rerishabh/debug-loop
+
+---
+
+## Problem Statement
+
+Developers and students constantly juggle tight shipping deadlines, nonstop chat notifications, and limited cognitive focus. Context-switching to answer pings slows momentum, while rushing through work under low focus introduces regressions and compounding technical debt.
+
+**DEBUG LOOP** turns that everyday engineering struggle into a playable 2D arcade-strategy loop. Each 60-second sprint forces you to balance shipping code tasks against managing focus, dodging distractions, and containing regression bugs—while an AI Game Master observes your habits and mutates the rules of the next sprint.
+
+---
+
+## Gameplay and Controls
+
+- **WASD / Arrow Keys:** Move your developer cursor across the arena.
+- **Code Tasks (`</>`):** Stand inside a Code Task ring to compile and advance **Ship Progress**.
+- **60-Second Sprint:** Reach **100% Ship Progress** before the 60-second Ship Clock expires.
+- **Notification Pings (`@`, `#`, `!`):** Avoid Discord/Slack/WhatsApp-style pings—colliding with them drains **Focus** and triggers a **Context-Switch Penalty** movement slowdown.
+- **Regression Bugs (`BUG`):** Avoid collisions—they reduce **Ship Progress** by 5% (and spawn faster when you rush under low Focus).
+- **SPACE (Deep Focus Pulse):** Consumes **18 Focus** to emit a pulse ring that clears nearby notification pings and pushes back nearby regression bugs.
+- **AI Telemetry Report:** After each sprint ends, review your telemetry summary (`focus_remaining`, `pings_hit`, `bugs_hit`, `deep_focus_uses`, `avg_move_speed`) and the AI Game Master's callout.
+- **Mutator Diff Badges:** Inspect clear before-and-after parameter diffs (`Pings`, `Bugs`, `Drain`, `Penalty`) applied to the upcoming sprint.
+- **ENTER:** Launch the next adapted sprint.
+
+---
+
+## AI Game Master and Adaptive Difficulty
+
+Gameplay runs deterministically at 60fps on the client without blocking on network requests. Between sprints, the frontend sends compact sprint telemetry to the FastAPI backend via `POST /api/adapt`.
+
+### Provider Chain
+
+1. **Groq (Primary Provider):** Production-verified model: `groq:qwen/qwen3.8-27b` (following `openai/gpt-oss-20b` and `openai/gpt-oss-120b` in the adapter chain).
+2. **Google Gemini (Secondary Provider):** Configured as the secondary failover provider (`gemini-2.5-flash`).
+3. **Deterministic Python Rule Engine (Fallback):** Guarantees uninterrupted adaptation when API keys are missing, rate-limited, or time out.
+
+The AI Game Master evaluates how you played (whether you cleared the sprint, rushed with low focus, absorbed too many pings, or skipped Deep Focus) and returns bounded difficulty adjustments for the next sprint:
+
+- **`ping_spawn_multiplier`** — Scales Notification Ping spawn frequency.
+- **`bug_spawn_multiplier`** — Scales Regression Bug spawn frequency.
+- **`focus_drain_multiplier`** — Scales Focus lost per interruption.
+- **`context_switch_penalty_sec`** — Sets the movement-slowdown duration after hitting a ping.
+
+---
+
+## Technology Stack
+
+### Frontend
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+- HTML5 Canvas
+
+### Backend
+- Python
+- FastAPI
+- Pydantic
+
+### AI
+- Groq
+- Gemini
+- Deterministic Python fallback
+
+### Deployment
+- Vercel (Frontend)
+- Render (Backend, Singapore region)
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TD
+    FE["React + Vite + HTML5 Canvas (Vercel)"] -->|"POST /api/adapt (Sprint Telemetry)"| BE["FastAPI Backend (Render)"]
+    BE -->|"1. Primary"| GROQ["Groq Primary Provider"]
+    GROQ -->|"On error / timeout / 429"| GEMINI["Gemini Secondary Provider"]
+    GEMINI -->|"On error / timeout / missing key"| FALLBACK["Deterministic Python Fallback"]
+    GROQ -->|"Mutator JSON"| BE
+    GEMINI -->|"Mutator JSON"| BE
+    FALLBACK -->|"Mutator JSON"| BE
+    BE -->|"Adapted Mutator Config"| FE
+```
+
+---
+
+## API Endpoints
+
+### `GET /api/health`
+Returns backend health status and whether AI provider keys are configured.
+
+Example response:
+```json
+{
+  "status": "ok",
+  "groq_configured": true,
+  "gemini_configured": true
+}
+```
+
+### `POST /api/adapt`
+Receives sprint telemetry and returns validated adaptive difficulty parameters for the next sprint.
+
+Request body:
+```json
+{
+  "sprint": 1,
+  "cleared": true,
+  "ship_progress": 100,
+  "focus_remaining": 24,
+  "pings_hit": 3,
+  "bugs_hit": 1,
+  "deep_focus_uses": 2,
+  "avg_move_speed": 210
+}
+```
+
+Response body:
+```json
+{
+  "callout": "You rushed under low focus (24%) — Sprint 2 spawns regression bugs faster.",
+  "mutator_name": "TECH_DEBT_SURGE",
+  "ping_spawn_multiplier": 1.09,
+  "bug_spawn_multiplier": 1.4,
+  "focus_drain_multiplier": 1.15,
+  "context_switch_penalty_sec": 1.8,
+  "provider": "groq:qwen/qwen3.8-27b"
+}
+```
+
+---
+
+## Local Development Setup
+
+### Backend
+
+1. Navigate to `backend/`:
+   ```bash
+   cd backend
+   ```
+2. Create and activate a Python virtual environment:
+   ```bash
+   python -m venv .venv
+   # Windows PowerShell:
+   .\.venv\Scripts\Activate.ps1
+   # macOS / Linux:
+   source .venv/bin/activate
+   ```
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+5. Configure `GROQ_API_KEY` and `GEMINI_API_KEY` in `backend/.env` (optional—if omitted, the backend uses the deterministic Python fallback).
+6. Start the backend server:
+   ```bash
+   uvicorn main:app --reload
+   ```
+
+### Frontend
+
+1. Navigate to `frontend/`:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Configure `VITE_API_URL` to point to the backend (for example, `http://127.0.0.1:8000`; in local development, Vite also proxies `/api` requests to `http://127.0.0.1:8000` by default).
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+---
+
+## Screenshots
+
+- **Start Screen:** `[Placeholder — Add Start Screen screenshot]`
+- **Sprint Gameplay:** `[Placeholder — Add Sprint Gameplay screenshot]`
+- **AI Telemetry Report:** `[Placeholder — Add AI Telemetry Report screenshot]`
+- **Adaptive Difficulty Changes:** `[Placeholder — Add Adaptive Difficulty Changes screenshot]`
+
+---
+
+## Demo Video
+
+- **60–90s Demo Video:** `[Placeholder — Add demo video link]`
