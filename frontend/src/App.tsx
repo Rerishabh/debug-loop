@@ -90,19 +90,7 @@ export function App() {
   }, [phase, adapting, nextMutator, handleStartNextSprint]);
 
   return (
-    <div className="flex h-screen w-full flex-col items-center overflow-hidden bg-[#17120E] px-4 py-3 text-[#F5EDE2]">
-      {/* Header */}
-      <header className="mb-2 flex w-full max-w-[960px] shrink-0 items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="rounded-md border border-[#3D3127] bg-[#231C16] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F59E0B]">
-            DEBUG LOOP
-          </span>
-          <span className="hidden font-mono text-xs text-[#B8A99A] sm:inline">
-            WASD &bull; SPACE
-          </span>
-        </div>
-      </header>
-
+    <div className="flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#17120E] px-4 py-3 text-[#F5EDE2]">
       {/* HUD */}
       <div className="w-full max-w-[960px] shrink-0">
         <HudBar hud={hud} />
