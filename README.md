@@ -14,6 +14,28 @@ A browser-based arcade-strategy game where an AI Game Master adapts the next spr
 
 ---
 
+## Demo Video
+
+Watch the live-recorded 68-second walkthrough on YouTube:
+
+[![DEBUG LOOP — AI-Adaptive 60s Sprint Game (Demo)](https://img.youtube.com/vi/Ap99ICGc-oM/maxresdefault.jpg)](https://youtu.be/Ap99ICGc-oM)
+
+**Direct Link:** https://youtu.be/Ap99ICGc-oM
+
+---
+
+## Screenshots
+
+| Start Screen | Sprint #1 Gameplay | Transition Card |
+| :---: | :---: | :---: |
+| ![DEBUG LOOP Start Screen](docs/screenshots/start-screen.png) | ![DEBUG LOOP Sprint #1 Gameplay](docs/screenshots/sprint-gameplay.png) | ![DEBUG LOOP Transition Card](docs/screenshots/transition-card.png) |
+
+- **Start Screen:** Sprint `#1` HUD (`60.0s`, `0%` Ship, `100/100` Focus, `[SPACE] READY`) and the title card with the `</> TASKS`, `@ # ! PINGS`, and `[SPACE] PULSE` legend and `PLAY` button.
+- **Sprint #1 Gameplay:** Active 60fps Canvas arena (`57.5s` left) showing the `>_` player cursor, Code Task rings (`worker.ts`, `auth.ts`, `cache.rs`), a `!` notification ping, and a `BUG` entity.
+- **Transition Card:** `SPRINT SHIPPED` (`100% SHIPPED`) summary with Sprint `#1` telemetry (`1%` Focus Left, `20` Pings Hit, `14` Bugs Hit, `0x` Deep Focus, `71 px/s` Avg Speed), `Rule Engine` provider badge, `Tech Debt Surge` mutator callout, and before → after parameter diffs (`Pings 1.00x → 1.10x`, `Bugs 1.00x → 1.35x`, `Drain 1.00x → 1.10x`, `Penalty 1.6s → 1.8s`).
+
+---
+
 ## Problem Statement
 
 Developers and students constantly juggle tight shipping deadlines, nonstop chat notifications, and limited cognitive focus. Context-switching to answer pings slows momentum, while rushing through work under low focus introduces regressions and compounding technical debt.
@@ -187,18 +209,3 @@ Response body:
    ```bash
    npm run dev
    ```
-
----
-
-## Screenshots
-
-- **Start Screen:** `[Placeholder — Add Start Screen screenshot]`
-- **Sprint Gameplay:** `[Placeholder — Add Sprint Gameplay screenshot]`
-- **AI Telemetry Report:** `[Placeholder — Add AI Telemetry Report screenshot]`
-- **Adaptive Difficulty Changes:** `[Placeholder — Add Adaptive Difficulty Changes screenshot]`
-
----
-
-## Demo Video
-
-- **60–90s Demo Video:** `[Placeholder — Add demo video link]`
