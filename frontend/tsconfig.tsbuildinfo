@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/api/adapt.ts","./src/components/hudbar.tsx","./src/components/transitioncard.tsx","./src/game/engine.ts","./src/types/game.ts"],"version":"5.7.3"}
