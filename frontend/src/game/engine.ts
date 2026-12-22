@@ -32,9 +32,9 @@ const TASK_LABELS = [
 ];
 
 const PING_FLAVORS: Array<{ flavor: PingFlavor; color: string; badge: string }> = [
-  { flavor: 'discord', color: '#5865F2', badge: '@' },
-  { flavor: 'slack', color: '#E01E5A', badge: '#' },
-  { flavor: 'whatsapp', color: '#25D366', badge: '!' },
+  { flavor: 'discord', color: '#E09F3E', badge: '@' },
+  { flavor: 'slack', color: '#D48C32', badge: '#' },
+  { flavor: 'whatsapp', color: '#E9C46A', badge: '!' },
 ];
 
 export interface EngineCallbacks {
@@ -189,7 +189,7 @@ export class DebugLoopEngine {
   private triggerDeepFocus(): void {
     if (this.deepFocusCooldown > 0 || this.focus < DEEP_FOCUS_COST) {
       if (this.focus < DEEP_FOCUS_COST) {
-        this.addFloatingText(this.player.x, this.player.y - 24, 'LOW FOCUS', '#fbbf24');
+        this.addFloatingText(this.player.x, this.player.y - 24, 'LOW FOCUS', '#E09F3E');
       }
       return;
     }
@@ -214,7 +214,7 @@ export class DebugLoopEngine {
       const dy = ping.y - this.player.y;
       if (Math.hypot(dx, dy) <= DEEP_FOCUS_RADIUS) {
         clearedCount += 1;
-        this.spawnBurst(ping.x, ping.y, '#38bdf8', 10);
+        this.spawnBurst(ping.x, ping.y, '#84A98C', 10);
         return false;
       }
       return true;
@@ -233,7 +233,7 @@ export class DebugLoopEngine {
     }
 
     const label = clearedCount > 0 ? `DEEP FOCUS (${clearedCount} CLEARED)` : 'DEEP FOCUS';
-    this.addFloatingText(this.player.x, this.player.y - 26, label, '#38bdf8');
+    this.addFloatingText(this.player.x, this.player.y - 26, label, '#84A98C');
     this.emitHud();
   }
 
@@ -341,8 +341,8 @@ export class DebugLoopEngine {
           completedIds.add(task.id);
           this.shipProgress = Math.min(100, this.shipProgress + 15);
           this.focus = Math.min(100, this.focus + 5);
-          this.spawnBurst(task.x, task.y, '#10b981', 16);
-          this.addFloatingText(task.x, task.y - 18, '+15% SHIP', '#34d399');
+          this.spawnBurst(task.x, task.y, '#F59E0B', 16);
+          this.addFloatingText(task.x, task.y - 18, '+15% SHIP', '#F59E0B');
         }
       } else {
         task.progress = Math.max(0, task.progress - dt * 0.18);
@@ -417,12 +417,12 @@ export class DebugLoopEngine {
         );
         this.pingsHit += 1;
         this.screenShake = 6;
-        this.spawnBurst(ping.x, ping.y, '#fbbf24', 12);
+        this.spawnBurst(ping.x, ping.y, '#E09F3E', 12);
         this.addFloatingText(
           ping.x,
           ping.y - 16,
           `-${Math.round(drain)} FOCUS // CONTEXT SWITCH`,
-          '#fbbf24'
+          '#E09F3E'
         );
         continue;
       }
@@ -463,8 +463,8 @@ export class DebugLoopEngine {
         this.focus = Math.max(0, this.focus - 6 * this.mutator.focus_drain_multiplier);
         this.bugsHit += 1;
         this.screenShake = 9;
-        this.spawnBurst(bug.x, bug.y, '#f43f5e', 16);
-        this.addFloatingText(bug.x, bug.y - 18, '-5% REGRESSION!', '#fb7185');
+        this.spawnBurst(bug.x, bug.y, '#D95D39', 16);
+        this.addFloatingText(bug.x, bug.y - 18, '-5% REGRESSION!', '#D95D39');
         continue;
       }
 
@@ -660,11 +660,11 @@ export class DebugLoopEngine {
     }
 
     // Background
-    ctx.fillStyle = '#080c14';
+    ctx.fillStyle = '#1B1410';
     ctx.fillRect(0, 0, ARENA_WIDTH, ARENA_HEIGHT);
 
-    // Blueprint Grid
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+    // Warm Blueprint Grid
+    ctx.strokeStyle = 'rgba(245, 237, 226, 0.05)';
     ctx.lineWidth = 1;
     const gridSize = 40;
     ctx.beginPath();
@@ -680,11 +680,11 @@ export class DebugLoopEngine {
 
     // Context-switch / low-focus border vignette
     if (this.contextSwitchTimer > 0) {
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+      ctx.strokeStyle = 'rgba(224, 159, 62, 0.6)';
       ctx.lineWidth = 6;
       ctx.strokeRect(3, 3, ARENA_WIDTH - 6, ARENA_HEIGHT - 6);
     } else if (this.focus < 35) {
-      ctx.strokeStyle = 'rgba(244, 63, 94, 0.35)';
+      ctx.strokeStyle = 'rgba(217, 93, 57, 0.45)';
       ctx.lineWidth = 4;
       ctx.strokeRect(2, 2, ARENA_WIDTH - 4, ARENA_HEIGHT - 4);
     }
@@ -694,7 +694,7 @@ export class DebugLoopEngine {
       const alpha = Math.max(0, ring.life / ring.maxLife);
       ctx.beginPath();
       ctx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(56, 189, 248, ${alpha * 0.85})`;
+      ctx.strokeStyle = `rgba(132, 169, 140, ${alpha * 0.9})`;
       ctx.lineWidth = 3;
       ctx.stroke();
     }
@@ -705,10 +705,10 @@ export class DebugLoopEngine {
       // Capture zone
       ctx.beginPath();
       ctx.arc(task.x, task.y, task.captureRadius + pulse, 0, Math.PI * 2);
-      ctx.fillStyle = task.progress > 0 ? 'rgba(16, 185, 129, 0.14)' : 'rgba(16, 185, 129, 0.06)';
+      ctx.fillStyle = task.progress > 0 ? 'rgba(245, 158, 11, 0.16)' : 'rgba(245, 158, 11, 0.07)';
       ctx.fill();
       ctx.setLineDash([5, 5]);
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.setLineDash([]);
@@ -723,7 +723,7 @@ export class DebugLoopEngine {
           -Math.PI / 2,
           -Math.PI / 2 + Math.PI * 2 * task.progress
         );
-        ctx.strokeStyle = '#34d399';
+        ctx.strokeStyle = '#F59E0B';
         ctx.lineWidth = 3.5;
         ctx.stroke();
       }
@@ -731,19 +731,19 @@ export class DebugLoopEngine {
       // Core node
       ctx.beginPath();
       ctx.arc(task.x, task.y, task.radius, 0, Math.PI * 2);
-      ctx.fillStyle = '#064e3b';
+      ctx.fillStyle = '#2B2018';
       ctx.fill();
-      ctx.strokeStyle = '#34d399';
+      ctx.strokeStyle = '#F59E0B';
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.fillStyle = '#ecfdf5';
+      ctx.fillStyle = '#F5EDE2';
       ctx.font = 'bold 11px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('</>', task.x, task.y);
 
-      ctx.fillStyle = 'rgba(167, 243, 208, 0.85)';
+      ctx.fillStyle = 'rgba(245, 237, 226, 0.85)';
       ctx.font = '500 10px "JetBrains Mono", monospace';
       ctx.fillText(task.label, task.x, task.y + task.radius + 13);
     }
@@ -771,11 +771,11 @@ export class DebugLoopEngine {
       );
       ctx.fillStyle = style.color;
       ctx.fill();
-      ctx.strokeStyle = '#ffffff';
+      ctx.strokeStyle = '#F5EDE2';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#17120E';
       ctx.font = 'bold 13px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -801,13 +801,13 @@ export class DebugLoopEngine {
         else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
       }
       ctx.closePath();
-      ctx.fillStyle = '#e11d48';
+      ctx.fillStyle = '#D95D39';
       ctx.fill();
-      ctx.strokeStyle = '#fda4af';
+      ctx.strokeStyle = '#F5EDE2';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.fillStyle = '#fff1f2';
+      ctx.fillStyle = '#F5EDE2';
       ctx.font = 'bold 10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -823,8 +823,8 @@ export class DebugLoopEngine {
       ctx.arc(pt.x, pt.y, this.player.radius * 0.65, 0, Math.PI * 2);
       ctx.fillStyle =
         this.contextSwitchTimer > 0
-          ? `rgba(251, 191, 36, ${alpha})`
-          : `rgba(34, 211, 238, ${alpha})`;
+          ? `rgba(224, 159, 62, ${alpha})`
+          : `rgba(233, 196, 106, ${alpha})`;
       ctx.fill();
     }
 
@@ -833,18 +833,18 @@ export class DebugLoopEngine {
     ctx.beginPath();
     ctx.arc(this.player.x, this.player.y, this.player.radius + 5, 0, Math.PI * 2);
     ctx.fillStyle =
-      this.contextSwitchTimer > 0 ? 'rgba(251, 191, 36, 0.2)' : 'rgba(34, 211, 238, 0.2)';
+      this.contextSwitchTimer > 0 ? 'rgba(224, 159, 62, 0.22)' : 'rgba(233, 196, 106, 0.22)';
     ctx.fill();
 
     ctx.beginPath();
     ctx.arc(this.player.x, this.player.y, this.player.radius, 0, Math.PI * 2);
-    ctx.fillStyle = this.contextSwitchTimer > 0 ? '#f59e0b' : '#06b6d4';
+    ctx.fillStyle = this.contextSwitchTimer > 0 ? '#E09F3E' : '#E9C46A';
     ctx.fill();
-    ctx.strokeStyle = '#ecfeff';
+    ctx.strokeStyle = '#F5EDE2';
     ctx.lineWidth = 2.5;
     ctx.stroke();
 
-    ctx.fillStyle = '#082f49';
+    ctx.fillStyle = '#17120E';
     ctx.font = 'bold 11px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

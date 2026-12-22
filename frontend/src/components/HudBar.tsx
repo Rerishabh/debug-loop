@@ -11,25 +11,25 @@ export function HudBar({ hud }: HudBarProps) {
   const pulseReady = hud.deepFocusCooldown <= 0 && hud.focus >= 18;
 
   return (
-    <div className="w-full max-w-[960px] rounded-xl border border-slate-800/90 bg-slate-950/90 px-4 py-3 shadow-lg backdrop-blur">
+    <div className="w-full max-w-[960px] rounded-xl border border-[#3D3127] bg-[#231C16]/95 px-4 py-3 shadow-lg backdrop-blur">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:items-center">
         {/* Sprint + Clock */}
         <div className="flex items-center gap-3">
-          <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-center">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-cyan-300/80">
+          <div className="rounded-lg border border-[#C97A40]/50 bg-[#2B2018] px-2.5 py-1 text-center">
+            <div className="font-mono text-[10px] uppercase tracking-wider text-[#B8A99A]">
               Sprint
             </div>
-            <div className="font-mono text-lg font-bold leading-tight text-cyan-200">
+            <div className="font-mono text-lg font-bold leading-tight text-[#F59E0B]">
               #{hud.sprint}
             </div>
           </div>
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+            <div className="font-mono text-[10px] uppercase tracking-wider text-[#B8A99A]">
               Ship Clock
             </div>
             <div
               className={`font-mono text-xl font-bold tabular-nums ${
-                isLowTime ? 'animate-pulse text-rose-400' : 'text-slate-100'
+                isLowTime ? 'animate-pulse text-[#D95D39]' : 'text-[#F5EDE2]'
               }`}
             >
               {hud.timeRemaining.toFixed(1)}s
@@ -40,14 +40,14 @@ export function HudBar({ hud }: HudBarProps) {
         {/* Ship Progress */}
         <div>
           <div className="mb-1 flex items-center justify-between font-mono text-xs">
-            <span className="text-emerald-300">SHIP PROGRESS</span>
-            <span className="font-bold tabular-nums text-emerald-200">
+            <span className="text-[#F59E0B]">SHIP PROGRESS</span>
+            <span className="font-bold tabular-nums text-[#F5EDE2]">
               {Math.round(hud.shipProgress)}%
             </span>
           </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#17120E]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-100"
+              className="h-full rounded-full bg-[#F59E0B] transition-all duration-100"
               style={{ width: `${Math.min(100, Math.max(0, hud.shipProgress))}%` }}
             />
           </div>
@@ -56,25 +56,25 @@ export function HudBar({ hud }: HudBarProps) {
         {/* Focus Bar */}
         <div>
           <div className="mb-1 flex items-center justify-between font-mono text-xs">
-            <span className={isContextSwitched ? 'text-amber-300' : 'text-cyan-300'}>
+            <span className={isContextSwitched ? 'text-[#E09F3E]' : 'text-[#84A98C]'}>
               {isContextSwitched ? 'CONTEXT SWITCHED' : 'FOCUS'}
             </span>
             <span
               className={`font-bold tabular-nums ${
-                isLowFocus ? 'text-rose-400' : 'text-cyan-200'
+                isLowFocus ? 'text-[#D95D39]' : 'text-[#F5EDE2]'
               }`}
             >
               {Math.round(hud.focus)}/100
             </span>
           </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#17120E]">
             <div
               className={`h-full rounded-full transition-all duration-100 ${
                 isContextSwitched
-                  ? 'bg-amber-400'
+                  ? 'bg-[#E09F3E]'
                   : isLowFocus
-                    ? 'bg-rose-500'
-                    : 'bg-gradient-to-r from-cyan-500 to-sky-300'
+                    ? 'bg-[#D95D39]'
+                    : 'bg-[#84A98C]'
               }`}
               style={{ width: `${Math.min(100, Math.max(0, hud.focus))}%` }}
             />
@@ -87,15 +87,15 @@ export function HudBar({ hud }: HudBarProps) {
             <span
               className={`rounded px-2 py-0.5 font-mono text-[11px] font-semibold ${
                 pulseReady
-                  ? 'border border-cyan-400/50 bg-cyan-500/15 text-cyan-200'
-                  : 'border border-slate-700 bg-slate-800/80 text-slate-400'
+                  ? 'border border-[#84A98C]/60 bg-[#84A98C]/15 text-[#F5EDE2]'
+                  : 'border border-[#3D3127] bg-[#17120E]/80 text-[#B8A99A]'
               }`}
             >
-              [SPACE] {pulseReady ? 'DEEP FOCUS READY' : `${hud.deepFocusCooldown.toFixed(1)}s`}
+              [SPACE] {pulseReady ? 'READY' : `${hud.deepFocusCooldown.toFixed(1)}s`}
             </span>
           </div>
-          <div className="truncate font-mono text-[11px] text-slate-400">
-            MUTATOR: <span className="text-violet-300">{hud.activeMutator.mutator_name}</span>
+          <div className="truncate font-mono text-[11px] text-[#B8A99A]">
+            MUTATOR: <span className="text-[#E9C46A]">{hud.activeMutator.mutator_name}</span>
           </div>
         </div>
       </div>

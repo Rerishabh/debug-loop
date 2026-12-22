@@ -90,19 +90,16 @@ export function App() {
   }, [phase, adapting, nextMutator, handleStartNextSprint]);
 
   return (
-    <div className="flex h-screen w-full flex-col items-center overflow-hidden bg-[#07090f] px-4 py-3 text-slate-100">
+    <div className="flex h-screen w-full flex-col items-center overflow-hidden bg-[#17120E] px-4 py-3 text-[#F5EDE2]">
       {/* Header */}
       <header className="mb-2 flex w-full max-w-[960px] shrink-0 items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="rounded-md border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5 font-mono text-xs font-bold text-cyan-300">
+          <span className="rounded-md border border-[#3D3127] bg-[#231C16] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F59E0B]">
             DEBUG LOOP
           </span>
-          <span className="hidden font-mono text-xs text-slate-400 sm:inline">
-            WASD / Arrows to move &bull; SPACE for Deep Focus Pulse
+          <span className="hidden font-mono text-xs text-[#B8A99A] sm:inline">
+            WASD / Arrows &bull; SPACE Pulse
           </span>
-        </div>
-        <div className="font-mono text-xs text-slate-500">
-          60fps Deterministic Arena + AI Mutator
         </div>
       </header>
 
@@ -112,7 +109,7 @@ export function App() {
       </div>
 
       {/* Arena Container */}
-      <div className="relative mt-2.5 flex w-full max-w-[960px] flex-1 min-h-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-[#080c14] shadow-2xl">
+      <div className="relative mt-2.5 flex w-full max-w-[960px] flex-1 min-h-0 items-center justify-center overflow-hidden rounded-2xl border border-[#3D3127] bg-[#1B1410] shadow-2xl">
         <canvas
           ref={canvasRef}
           style={{ aspectRatio: `${ARENA_WIDTH} / ${ARENA_HEIGHT}` }}
@@ -121,40 +118,33 @@ export function App() {
 
         {/* Title Overlay */}
         {phase === 'title' && (
-          <div className="absolute inset-0 flex items-center justify-center overflow-y-auto bg-slate-950/85 p-4 backdrop-blur-sm">
-            <div className="max-w-lg rounded-2xl border border-slate-700/80 bg-slate-900/95 p-6 text-center shadow-2xl">
-              <div className="font-mono text-xs uppercase tracking-widest text-cyan-400">
-                Arcade-Strategy // 60s Sprints
-              </div>
-              <h1 className="mt-2 text-4xl font-bold tracking-tight text-white">DEBUG LOOP</h1>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                Stand on <span className="font-semibold text-emerald-300">Code Tasks</span> to hit{' '}
-                <span className="font-mono text-emerald-200">100% Ship Progress</span> before the
-                60s clock runs out. Dodge{' '}
-                <span className="font-semibold text-amber-300">Notification Pings</span> and{' '}
-                <span className="font-semibold text-rose-400">Regression Bugs</span> — then face
-                the AI Game Master between sprints.
+          <div className="absolute inset-0 flex items-center justify-center overflow-y-auto bg-[#17120E]/85 p-4 backdrop-blur-sm">
+            <div className="max-w-lg rounded-2xl border border-[#3D3127] bg-[#231C16] p-6 text-center shadow-2xl">
+              <h1 className="text-4xl font-bold tracking-tight text-[#F5EDE2]">DEBUG LOOP</h1>
+              <p className="mt-3 text-sm leading-relaxed text-[#B8A99A]">
+                Hit 100% Ship Progress before time runs out. Dodge pings and bugs — then face the
+                AI Game Master.
               </p>
 
               <div className="mt-5 grid grid-cols-3 gap-2 text-left font-mono text-xs">
-                <div className="rounded-lg border border-slate-800 bg-slate-950/80 p-2.5">
-                  <div className="font-bold text-emerald-300">&lt;/&gt; TASKS</div>
-                  <div className="mt-1 text-slate-400">Stand inside ring to ship code</div>
+                <div className="rounded-lg border border-[#3D3127] bg-[#17120E]/80 p-2.5">
+                  <div className="font-bold text-[#F59E0B]">&lt;/&gt; TASKS</div>
+                  <div className="mt-1 text-[#B8A99A]">Stand in ring to ship</div>
                 </div>
-                <div className="rounded-lg border border-slate-800 bg-slate-950/80 p-2.5">
-                  <div className="font-bold text-amber-300">@ # ! PINGS</div>
-                  <div className="mt-1 text-slate-400">Drain Focus &amp; slow movement</div>
+                <div className="rounded-lg border border-[#3D3127] bg-[#17120E]/80 p-2.5">
+                  <div className="font-bold text-[#E09F3E]">@ # ! PINGS</div>
+                  <div className="mt-1 text-[#B8A99A]">Drains Focus &amp; slows</div>
                 </div>
-                <div className="rounded-lg border border-slate-800 bg-slate-950/80 p-2.5">
-                  <div className="font-bold text-cyan-300">[SPACE] PULSE</div>
-                  <div className="mt-1 text-slate-400">Clears nearby pings (-18 Focus)</div>
+                <div className="rounded-lg border border-[#3D3127] bg-[#17120E]/80 p-2.5">
+                  <div className="font-bold text-[#84A98C]">[SPACE] PULSE</div>
+                  <div className="mt-1 text-[#B8A99A]">Clears pings (-18 Focus)</div>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => startSprint(sprint, activeMutator)}
-                className="mt-6 cursor-pointer rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-7 py-3 font-mono text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
+                className="mt-6 cursor-pointer rounded-xl bg-[#F59E0B] px-7 py-3 font-mono text-sm font-bold text-[#17120E] shadow-lg transition hover:bg-[#D97706]"
               >
                 LAUNCH SPRINT #1
               </button>
@@ -164,7 +154,7 @@ export function App() {
 
         {/* Transition Overlay */}
         {phase === 'transition' && lastTelemetry && (
-          <div className="absolute inset-0 flex items-center justify-center overflow-y-auto bg-slate-950/85 p-4 backdrop-blur-sm">
+          <div className="absolute inset-0 flex items-center justify-center overflow-y-auto bg-[#17120E]/85 p-4 backdrop-blur-sm">
             <TransitionCard
               telemetry={lastTelemetry}
               previousMutator={activeMutator}
