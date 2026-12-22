@@ -16,6 +16,25 @@ interface DiffBadgeProps {
   decimals: number;
 }
 
+function formatMutatorName(name: string): string {
+  return name
+    .toLowerCase()
+    .split('_')
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+function formatProviderLabel(provider: string): string {
+  const normalized = provider.toLowerCase();
+  if (normalized.startsWith('groq')) return 'Groq';
+  if (normalized.startsWith('gemini')) return 'Gemini';
+  if (normalized === 'client-fallback' || normalized === 'deterministic-fallback') {
+    return 'Rule Engine';
+  }
+  return provider;
+}
+
 function DiffBadge({ label, before, after, unit, decimals }: DiffBadgeProps) {
   const delta = after - before;
   const increased = delta > 0.001;
@@ -117,8 +136,11 @@ export function TransitionCard({
             NEXT SPRINT
           </span>
           {nextMutator && (
-            <span className="rounded border border-[#3D3127] bg-[#17120E] px-2 py-0.5 font-mono text-[10px] text-[#B8A99A]">
-              via {nextMutator.provider}
+            <span
+              title={nextMutator.provider}
+              className="rounded border border-[#3D3127] bg-[#17120E] px-2 py-0.5 font-mono text-[10px] text-[#B8A99A]"
+            >
+              {formatProviderLabel(nextMutator.provider)}
             </span>
           )}
         </div>
@@ -136,7 +158,7 @@ export function TransitionCard({
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="rounded-md border border-[#C97A40] bg-[#17120E]/80 px-2.5 py-1 font-mono text-xs font-bold text-[#F59E0B]">
-                {nextMutator.mutator_name}
+                {formatMutatorName(nextMutator.mutator_name)}
               </span>
               <DiffBadge
                 label="Pings"

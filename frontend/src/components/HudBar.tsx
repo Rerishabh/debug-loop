@@ -4,6 +4,15 @@ interface HudBarProps {
   hud: HudSnapshot;
 }
 
+function formatMutatorName(name: string): string {
+  return name
+    .toLowerCase()
+    .split('_')
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
 export function HudBar({ hud }: HudBarProps) {
   const isLowTime = hud.timeRemaining <= 12;
   const isLowFocus = hud.focus < 35;
@@ -94,9 +103,11 @@ export function HudBar({ hud }: HudBarProps) {
               [SPACE] {pulseReady ? 'READY' : `${hud.deepFocusCooldown.toFixed(1)}s`}
             </span>
           </div>
-          <div className="truncate font-mono text-[11px] text-[#E9C46A]">
-            {hud.activeMutator.mutator_name}
-          </div>
+          {hud.activeMutator.mutator_name !== 'BASELINE_SPRINT' && (
+            <div className="truncate font-mono text-[11px] text-[#E9C46A]">
+              {formatMutatorName(hud.activeMutator.mutator_name)}
+            </div>
+          )}
         </div>
       </div>
     </div>
