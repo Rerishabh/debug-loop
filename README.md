@@ -1,3 +1,17 @@
+![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-Bundler-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Styling-06B6D4?logo=tailwindcss&logoColor=white)
+![HTML5 Canvas](https://img.shields.io/badge/HTML5_Canvas-Game_Engine-E34F26?logo=html5&logoColor=white)
+![Python](https://img.shields.io/badge/Python-Backend-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
+![Groq](https://img.shields.io/badge/LLM-Groq_(Primary)-F55036?logo=groq&logoColor=white)
+![Gemini](https://img.shields.io/badge/LLM-Gemini_(Failover)-4285F4?logo=googlegemini&logoColor=white)
+![Rule Engine](https://img.shields.io/badge/AI-Rule_Engine-8B5CF6?logo=python&logoColor=white)
+![Vercel](https://img.shields.io/badge/Frontend-Vercel-000000?logo=vercel&logoColor=white)
+![Render](https://img.shields.io/badge/Backend-Render-46E3B7?logo=render&logoColor=white)
+
+
+
 # DEBUG LOOP
 
 **Every interruption costs you. Every rushed fix creates another problem.**
