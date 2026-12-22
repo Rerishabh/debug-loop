@@ -55,14 +55,14 @@ export function TransitionCard({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3D3127] pb-4">
         <div>
           <div className="font-mono text-xs uppercase tracking-widest text-[#B8A99A]">
-            Sprint #{telemetry.sprint} Telemetry Report
+            Sprint #{telemetry.sprint}
           </div>
           <h2
             className={`mt-1 text-2xl font-bold tracking-tight ${
               telemetry.cleared ? 'text-[#F59E0B]' : 'text-[#D95D39]'
             }`}
           >
-            {telemetry.cleared ? 'SPRINT SHIPPED // 100% DEPLOYED' : 'DEADLINE MISSED // SPRINT FAILED'}
+            {telemetry.cleared ? 'SPRINT SHIPPED' : 'SPRINT FAILED'}
           </h2>
         </div>
         <span
@@ -114,7 +114,7 @@ export function TransitionCard({
       <div className="mt-5 rounded-xl border border-[#C97A40] bg-[#2B2018] p-4">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#E9C46A]">
-            AI Game Master // Sprint #{telemetry.sprint + 1} Adaptation
+            NEXT SPRINT
           </span>
           {nextMutator && (
             <span className="rounded border border-[#3D3127] bg-[#17120E] px-2 py-0.5 font-mono text-[10px] text-[#B8A99A]">
@@ -179,7 +179,7 @@ export function TransitionCard({
           onClick={onStartNextSprint}
           className="cursor-pointer rounded-xl bg-[#F59E0B] px-5 py-2.5 font-mono text-sm font-bold text-[#17120E] shadow-lg transition hover:bg-[#D97706] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          START SPRINT #{telemetry.sprint + 1} [ENTER]
+          NEXT [ENTER]
         </button>
       </div>
     </div>

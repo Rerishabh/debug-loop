@@ -25,7 +25,7 @@ export function HudBar({ hud }: HudBarProps) {
           </div>
           <div>
             <div className="font-mono text-[10px] uppercase tracking-wider text-[#B8A99A]">
-              Ship Clock
+              Time
             </div>
             <div
               className={`font-mono text-xl font-bold tabular-nums ${
@@ -40,7 +40,7 @@ export function HudBar({ hud }: HudBarProps) {
         {/* Ship Progress */}
         <div>
           <div className="mb-1 flex items-center justify-between font-mono text-xs">
-            <span className="text-[#F59E0B]">SHIP PROGRESS</span>
+            <span className="text-[#F59E0B]">SHIP</span>
             <span className="font-bold tabular-nums text-[#F5EDE2]">
               {Math.round(hud.shipProgress)}%
             </span>
@@ -94,8 +94,8 @@ export function HudBar({ hud }: HudBarProps) {
               [SPACE] {pulseReady ? 'READY' : `${hud.deepFocusCooldown.toFixed(1)}s`}
             </span>
           </div>
-          <div className="truncate font-mono text-[11px] text-[#B8A99A]">
-            MUTATOR: <span className="text-[#E9C46A]">{hud.activeMutator.mutator_name}</span>
+          <div className="truncate font-mono text-[11px] text-[#E9C46A]">
+            {hud.activeMutator.mutator_name}
           </div>
         </div>
       </div>

@@ -98,7 +98,7 @@ export function App() {
             DEBUG LOOP
           </span>
           <span className="hidden font-mono text-xs text-[#B8A99A] sm:inline">
-            WASD / Arrows &bull; SPACE Pulse
+            WASD &bull; SPACE
           </span>
         </div>
       </header>
@@ -122,18 +122,17 @@ export function App() {
             <div className="max-w-lg rounded-2xl border border-[#3D3127] bg-[#231C16] p-6 text-center shadow-2xl">
               <h1 className="text-4xl font-bold tracking-tight text-[#F5EDE2]">DEBUG LOOP</h1>
               <p className="mt-3 text-sm leading-relaxed text-[#B8A99A]">
-                Hit 100% Ship Progress before time runs out. Dodge pings and bugs — then face the
-                AI Game Master.
+                Ship 100% before time runs out.
               </p>
 
               <div className="mt-5 grid grid-cols-3 gap-2 text-left font-mono text-xs">
                 <div className="rounded-lg border border-[#3D3127] bg-[#17120E]/80 p-2.5">
                   <div className="font-bold text-[#F59E0B]">&lt;/&gt; TASKS</div>
-                  <div className="mt-1 text-[#B8A99A]">Stand in ring to ship</div>
+                  <div className="mt-1 text-[#B8A99A]">Stand to ship</div>
                 </div>
                 <div className="rounded-lg border border-[#3D3127] bg-[#17120E]/80 p-2.5">
                   <div className="font-bold text-[#E09F3E]">@ # ! PINGS</div>
-                  <div className="mt-1 text-[#B8A99A]">Drains Focus &amp; slows</div>
+                  <div className="mt-1 text-[#B8A99A]">Drains focus</div>
                 </div>
                 <div className="rounded-lg border border-[#3D3127] bg-[#17120E]/80 p-2.5">
                   <div className="font-bold text-[#84A98C]">[SPACE] PULSE</div>
@@ -146,7 +145,7 @@ export function App() {
                 onClick={() => startSprint(sprint, activeMutator)}
                 className="mt-6 cursor-pointer rounded-xl bg-[#F59E0B] px-7 py-3 font-mono text-sm font-bold text-[#17120E] shadow-lg transition hover:bg-[#D97706]"
               >
-                LAUNCH SPRINT #1
+                PLAY
               </button>
             </div>
           </div>
