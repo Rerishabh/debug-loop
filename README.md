@@ -18,6 +18,9 @@
 
 A browser-based arcade-strategy game where an AI Game Master adapts the next sprint's difficulty using real gameplay telemetry.
 
+> Built solo for the **Larpathon** hackathon (Dec 22, 2026) and submitted on [Devpost](https://devpost.com/software/debug-loop).
+
+
 ---
 
 ## Project Links
